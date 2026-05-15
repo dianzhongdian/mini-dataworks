@@ -1,0 +1,16 @@
+# Python
+backend/.venv/
+__pycache__/
+*.py[cod]
+
+# Node
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# Local env
+.env
+backend/.env

@@ -1,0 +1,77 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f7fb;
+  color: #172033;
+  font-family:
+    Inter,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.app-header {
+  height: 64px;
+  padding: 0 32px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.brand-icon {
+  color: #2563eb;
+  font-size: 24px;
+}
+
+.brand-title {
+  margin: 0 !important;
+  color: #172033 !important;
+}
+
+.app-content {
+  padding: 32px;
+}
+
+.workspace {
+  display: grid;
+  gap: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.subtitle {
+  max-width: 720px;
+  color: #5f6b7a;
+}
+
+.status-panel {
+  max-width: 720px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 860px) {
+  .app-header {
+    padding: 0 16px;
+  }
+
+  .app-content {
+    padding: 24px 16px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}

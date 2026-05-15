@@ -4,17 +4,16 @@
 
 ## 基础工具
 
-待确认：
+当前本机环境：
 
-- Node.js 版本
-- Python 版本
-- MySQL 版本
-- 包管理工具
-- IDE 或编辑器
+- Python 3.14.3
+- Node.js v24.13.1
+- npm 11.8.0
+- IDE：VS Code
 
 ## 目录规划
 
-计划中的目录结构：
+当前目录结构：
 
 ```text
 mini-dataworks/
@@ -25,12 +24,67 @@ mini-dataworks/
 
 ## 启动方式
 
-后续项目骨架创建后，在这里补充：
+### 后端
 
-- 前端启动命令
-- 后端启动命令
-- 数据库初始化方式
-- 常见问题
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+后端默认地址：
+
+```text
+http://127.0.0.1:8000
+```
+
+健康检查接口：
+
+```text
+GET http://127.0.0.1:8000/health
+```
+
+### 前端
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+前端默认地址：
+
+```text
+http://127.0.0.1:5173
+```
+
+## 第一轮联调结果
+
+已验证：
+
+- 后端 `/health` 返回 `status: ok`。
+- 前端开发服务返回 `200 OK`。
+- 前端页面会调用后端 `/health` 并展示连接状态。
+
+## 关键概念
+
+### 虚拟环境
+
+`backend/.venv` 是 Python 虚拟环境，用来隔离当前项目的 Python 依赖，避免污染全局 Python。
+
+### 依赖清单
+
+`backend/requirements.txt` 和 `frontend/package.json` 都是依赖清单。它们让别人可以在另一台机器上安装同样的项目依赖。
+
+### CORS
+
+前端运行在 `http://127.0.0.1:5173`，后端运行在 `http://127.0.0.1:8000`。浏览器会把它们视为不同来源，所以后端需要配置 CORS，允许前端访问 API。
+
+### 健康检查
+
+`/health` 是最小 API，用来确认后端服务是否启动。真实项目里，健康检查也常用于监控、部署和故障排查。
 
 ## 环境记录
 

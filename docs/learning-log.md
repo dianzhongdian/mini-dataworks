@@ -27,6 +27,46 @@
 - 跑通前端调用后端 `/health` 接口。
 - 在 `setup.md` 中记录真实的本地启动步骤。
 
+## 2026-05-15：跑通前后端最小联调
+
+本轮目标：
+
+- 创建 FastAPI 后端和 React 前端。
+- 跑通前端调用后端 `/health` 接口。
+
+完成内容：
+
+- 新增 `backend/`，提供 FastAPI 应用入口和 `/health` 接口。
+- 新增 `frontend/`，使用 Vite、React 和 Ant Design 创建工作台首页。
+- 前端页面启动后会请求后端健康检查接口，并展示连接状态。
+- 新增 `.gitignore`，排除 `.venv`、`node_modules`、`dist` 和日志文件。
+
+验证方式：
+
+- 运行后端：`uvicorn app.main:app --reload`
+- 运行前端：`npm run dev`
+- 请求 `http://127.0.0.1:8000/health`，返回 `status: ok`。
+- 请求 `http://127.0.0.1:5173`，返回 `200 OK`。
+
+遇到的问题：
+
+- 沙箱内安装依赖时网络受限，需要在沙箱外安装。
+- Windows 后台启动 npm 时要使用 `npm.cmd`。
+- TypeScript 6 对旧的 `moduleResolution: "Node"` 有弃用提示，已改为 `Bundler`。
+- TypeScript 需要 `vite-env.d.ts` 来识别 CSS 资源导入。
+
+学到的知识：
+
+- 后端负责 API，前端通过 HTTP 调用后端。
+- CORS 用来允许浏览器跨来源访问 API。
+- `.venv` 和 `node_modules` 是本机生成物，不应该提交到 Git。
+- `/health` 是验证服务是否存活的最小接口。
+
+下次可以继续：
+
+- 设计数据源管理的数据模型。
+- 实现第一个完整的 CRUD：数据源新增、查询、编辑、删除。
+
 ## 新日志模板
 
 ```text
