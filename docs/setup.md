@@ -37,13 +37,13 @@ uvicorn app.main:app --reload
 后端默认地址：
 
 ```text
-http://127.0.0.1:8000
+http://localhost:8000
 ```
 
 健康检查接口：
 
 ```text
-GET http://127.0.0.1:8000/health
+GET http://localhost:8000/health
 ```
 
 ### 前端
@@ -57,7 +57,14 @@ npm run dev
 前端默认地址：
 
 ```text
-http://127.0.0.1:5173
+http://localhost:5173
+```
+
+生产构建：
+
+```powershell
+cd frontend
+npm run build
 ```
 
 ## 第一轮联调结果
@@ -67,6 +74,28 @@ http://127.0.0.1:5173
 - 后端 `/health` 返回 `status: ok`。
 - 前端开发服务返回 `200 OK`。
 - 前端页面会调用后端 `/health` 并展示连接状态。
+
+## 第二轮联调结果
+
+已验证：
+
+- 前端依赖版本已固定，不再使用 `latest`。
+- `npm run build` 可以成功完成生产构建。
+- 后端提供数据源管理 API。
+- 前端页面可以展示数据源列表，并支持新增、编辑、删除和测试连接。
+
+当前数据源 API：
+
+```text
+GET    /api/data-sources
+POST   /api/data-sources
+GET    /api/data-sources/{id}
+PUT    /api/data-sources/{id}
+DELETE /api/data-sources/{id}
+POST   /api/data-sources/{id}/test
+```
+
+当前数据源数据暂存在后端内存中，重启后端后会恢复为示例数据。后续接入数据库时，再替换成 MySQL 持久化。
 
 ## 关键概念
 
@@ -80,7 +109,7 @@ http://127.0.0.1:5173
 
 ### CORS
 
-前端运行在 `http://127.0.0.1:5173`，后端运行在 `http://127.0.0.1:8000`。浏览器会把它们视为不同来源，所以后端需要配置 CORS，允许前端访问 API。
+前端运行在 `http://localhost:5173`，后端运行在 `http://localhost:8000`。浏览器会把它们视为不同来源，所以后端需要配置 CORS，允许前端访问 API。
 
 ### 健康检查
 
