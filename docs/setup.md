@@ -9,6 +9,7 @@
 - Python 3.14.3
 - Node.js v24.13.1
 - npm 11.8.0
+- MySQL：可选。未配置 MySQL 时，后端会使用本地 SQLite fallback。
 - IDE：VS Code
 
 ## 目录规划
@@ -33,6 +34,40 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
+
+如果要使用 MySQL 保存系统数据，先创建数据库：
+
+```sql
+CREATE DATABASE mini_dataworks DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+然后复制环境变量文件：
+
+```powershell
+Copy-Item .env.example .env
+```
+
+在 `backend/.env` 中配置连接串：
+
+```env
+DATABASE_URL=mysql+pymysql://root:your_password@localhost:3306/mini_dataworks?charset=utf8mb4
+```
+
+如果不配置 `DATABASE_URL`，后端会使用本地文件数据库 `backend/mini_dataworks.db`，方便没有 MySQL 的时候继续开发。
+
+本机当前也准备了一个免安装 MySQL 运行目录：
+
+```text
+D:\DownLoad\Desktop(ZhuoMian)\vibe_test\.runtime\mysql-8.4.9-winx64
+```
+
+下次可以用脚本启动它：
+
+```powershell
+.\scripts\start-local-mysql.ps1
+```
+
+脚本会确保 `127.0.0.1:3306` 监听，并创建 `mini_dataworks` 数据库和 `mini_dataworks` 用户。
 
 后端默认地址：
 
@@ -95,7 +130,18 @@ DELETE /api/data-sources/{id}
 POST   /api/data-sources/{id}/test
 ```
 
-当前数据源数据暂存在后端内存中，重启后端后会恢复为示例数据。后续接入数据库时，再替换成 MySQL 持久化。
+当前数据源数据已改为通过 SQLAlchemy 持久化。配置 `DATABASE_URL` 后会写入 MySQL；未配置时会写入本地 SQLite fallback。
+
+## 第三轮联调结果
+
+已验证：
+
+- 后端新增 SQLAlchemy、PyMySQL 和 python-dotenv 依赖。
+- 后端启动时会自动创建 `data_sources` 表。
+- 数据源 API 已从内存字典改为数据库读写。
+- 在 fallback 数据库下，新增、编辑、测试连接和删除流程可正常完成。
+
+本机已经启动免安装版 MySQL 8.4.9，并验证后端可以通过 MySQL 完成数据源新增、编辑、查询和删除。
 
 ## 关键概念
 
@@ -106,6 +152,16 @@ POST   /api/data-sources/{id}/test
 ### 依赖清单
 
 `backend/requirements.txt` 和 `frontend/package.json` 都是依赖清单。它们让别人可以在另一台机器上安装同样的项目依赖。
+
+### 数据库连接串
+
+后端从 `DATABASE_URL` 读取数据库连接配置。连接串包含数据库类型、驱动、账号、密码、地址、端口和库名。
+
+示例：
+
+```text
+mysql+pymysql://root:your_password@localhost:3306/mini_dataworks?charset=utf8mb4
+```
 
 ### CORS
 

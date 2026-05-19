@@ -11,6 +11,14 @@ frontend/dist/
 # Logs
 *.log
 
+# Local runtime tools
+.runtime/
+
 # Local env
 .env
 backend/.env
+
+# Local database fallback
+backend/*.db
+backend/*.sqlite
+backend/*.sqlite3

@@ -111,6 +111,48 @@
 - 设计 MySQL 表结构，把数据源从内存迁移到数据库。
 - 拆分前端组件，让 `App.tsx` 不再承载所有页面逻辑。
 
+## 2026-05-19：接入数据库持久化
+
+本轮目标：
+
+- 把数据源管理从内存存储升级为数据库持久化。
+- 为后续接入 MySQL、任务表和调度表打基础。
+
+完成内容：
+
+- 新增 `app/database.py`，集中管理数据库连接、Session 和建表逻辑。
+- 新增 `app/models.py`，用 SQLAlchemy 定义 `data_sources` 表。
+- 新增 `app/schemas.py`，把接口入参和响应模型从 `main.py` 中拆出。
+- 数据源 API 改为通过数据库查询、新增、更新和删除。
+- 新增 `DATABASE_URL` 配置方式，支持 MySQL 连接串。
+- 未配置 MySQL 时使用本地 SQLite fallback，方便继续开发和验证。
+
+验证方式：
+
+- 安装后端依赖：`python -m pip install -r requirements.txt`
+- 运行 `python -m compileall app`，后端代码编译通过。
+- 请求 `GET /api/data-sources`，可以读取数据库中的示例数据源。
+- 通过 HTTP 完成新增、编辑、测试连接和删除数据源流程。
+
+遇到的问题：
+
+- Windows 服务、PATH 和常见目录里没有发现可直接启动的 MySQL 服务。
+- Docker Desktop 引擎没有及时就绪，不能稳定作为本轮数据库方案。
+- 最终使用 MySQL 8.4.9 免安装版启动本地数据库，并写入 `.env` 连接串。
+- 后端连接 MySQL 8 的 `caching_sha2_password` 认证时，PyMySQL 需要额外安装 `cryptography`。
+
+学到的知识：
+
+- ORM 模型负责把 Python 类映射到数据库表。
+- Session 是一次数据库操作上下文，查询、新增、提交、回滚都通过它完成。
+- `.env` 用来保存本地连接信息，不能提交到 Git。
+- `DATABASE_URL` 是后端连接数据库的入口配置。
+
+下次可以继续：
+
+- 引入 Alembic 管理表结构迁移。
+- 增加 `httpx` 和 pytest，做自动化接口测试。
+
 ## 新日志模板
 
 ```text
